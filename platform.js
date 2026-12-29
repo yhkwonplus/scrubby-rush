@@ -1,18 +1,14 @@
-/* The game talks to "Android" (the phone app).  Here the same calls go to the Poki SDK.  Without it (a blocked script) the game runs with no ads: every reward is free. */
-const P=window.PokiSDK,safe=f=>{try{return f()}catch(e){}},nap=ms=>new Promise(r=>setTimeout(r,ms)),app=()=>window.__app;
-let up=false;
-window.Android={
-  sells:()=>false,owned:()=>!up,has:()=>false,price:()=>'',buy(){},happy(){},toast:window.__say,
-  async reward(){app().sound(false);const ok=await P.rewardedBreak().catch(()=>false);app().sound(true);app().reward(ok?'ok':'none')},
-  async rest(){app().sound(false);await P.commercialBreak().catch(()=>{});app().sound(true);app().rested()}};
-/* the page around the game must not scroll; a list that is longer than the screen still can */
-const stays=(e,dy)=>{for(let o=e.target;o&&o.nodeType===1;o=o.parentElement)if(o.scrollHeight>o.clientHeight+1&&/auto|scroll/.test(getComputedStyle(o).overflowY))return dy<0?o.scrollTop<=0:o.scrollTop+o.clientHeight>=o.scrollHeight-1;return true};
-addEventListener('keydown',e=>{const dy=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(dy&&stays(e,dy)||e.key===' '&&!e.target.closest?.('button'))e.preventDefault()});
-addEventListener('wheel',e=>{if(stays(e,e.deltaY))e.preventDefault()},{passive:false});
-if(P)await Promise.race([P.init().then(()=>{up=true},()=>{}),nap(6000)]);
-await Promise.race([document.fonts.load('20px Jua'),nap(4000)]).catch(()=>{});
+/* The game talks to "Android" (the phone app).  This is our own page, where our children play and where the newest game can be looked at: no ads, and the shop simply gives everything.  Nothing here ever asks for money */
+const nap=ms=>new Promise(r=>setTimeout(r,ms)),app=()=>window.__app,$=i=>document.getElementById(i);
+const GIVE={pearl_100:100,pearl_350:350,pearl_750:750,pearl_1600:1600,first_pack:150,all_heroes:0};
+/* the purse lives in this browser: there is no server that has to believe a payment */
+window.__purse=async m=>{const M=window.Gem,g=M.n(),o=M.packs(),w=M.things(),had=w.includes(m.w);if(m.op!=='use'||(g<m.n&&!had))return{ok:0,g,o,w};return had?{ok:1,g,o,w}:{ok:1,g:g-m.n,o,w:m.w.startsWith('soap')?w:[...w,m.w]}};
+const buy=id=>{const M=window.Gem,o=M.packs();if(!(id in GIVE)||o.includes(id))return;M.own({g:M.n()+GIVE[id],o:id.startsWith('pearl')?o:[...o,id],w:M.things()},'paid');app().shop()};
+window.Android={sells:()=>true,owned:()=>true,has:id=>window.Gem.packs().includes(id),price:id=>id in GIVE?app().words?.('free')||'':'',buy,pays(){},done(){},happy(){},toast:window.__say,reward(){app().reward('ok')},rest(){app().rested()}};
+/* always the newest game: a page that is old, or was left open, opens itself again, but only on the first screen */
+const fresh=async()=>{try{const v=(await(await fetch('ver.txt',{cache:'no-store'})).text()).trim();if(!v||v.length>40||v===window.__ver||sessionStorage.up===v)return;if(app().save){if($('title').hidden)return;app().save()}sessionStorage.up=v;location.reload();await nap(9000)}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
+/* the page must not scroll while somebody plays; a list that is longer than the screen still can */
+addEventListener('keydown',e=>{if((e.key==='ArrowDown'||e.key==='ArrowUp'||e.key===' ')&&app().playing())e.preventDefault()});
+await Promise.race([Promise.all([document.fonts.load('20px Jua'),Promise.race([fresh(),nap(3000)])]),nap(12000)]).catch(()=>{});
 window.__game();
-for(const end=Date.now()+30e3;document.body.style.pointerEvents==='none'&&Date.now()<end;)await nap(100);
-safe(()=>P.gameLoadingFinished());
-/* Poki wants to know when somebody really plays: not on the first screen, not in the pause, not on the end screen */
-let on=false;setInterval(()=>{const v=app().playing();if(v!==on){on=v;safe(()=>v?P.gameplayStart():P.gameplayStop())}},200);

@@ -2655,7 +2655,7 @@ function clearView() {
   zips = []; dropT = 0; tags = []; xpOld = ''; spOldV = -1; ownWas = {}; chunks.clear(); oldChunks.clear(); hist.clear(); bits = []; fxs = []; floats = []; rests = []; scenes = []; flies = []; arcT = 0; spOld = ''; slowT = joinT = 0; dtOld = ''; trail = []; wipes = []; newBook = []; tour = [{ p: G.place, f: G.folk }]; groundN = groundOld = G.place; groundA = 1; partyA = duskA = 0; cam.x = cam.y = way.x = way.y = way.z = 0; moved = Q.has('bot'); hintT = 0; banT = 0; banQ = []; $('ban').hidden = true; tipT = tipR = 0; tipQ = []; $('tip').hidden = true; tips.clear(); energyReset();
 }
 function newGame(rule, friend, D) {
-  demo = false; daily = !!rule; const hard = rule || friend || D ? 0 : hardNow; hardNow = 0; G = C.create(D ? { duel: 1, place: D.place, seed: D.seed, vw: W / S, vh: H / S, hero: save.hero } : { place: friend && !friend.bot ? 0 : dawn, /* two friends begin in the same place */ vw: W / S, vh: H / S, first: !save.runs, lesson: !save.tips.ring, easy: hard ? 0 : !save.runs ? 1 : save.last < 60 ? 1.4 : save.last < 120 ? .6 : 0, seed: Q.has('seed') ? +Q.get('seed') : undefined, hero: save.hero, star: save.star[save.hero] || 1, up: save.up, rule, hard, rel: wornNow(), re: save.re.lv, life: save.re.n, mem: save.mem, tree: save.tree, kings: C.BIGS.filter((_, i) => save.town[i]), towns: friend && !friend.bot ? [] : save.town, lap: rule || friend || hard ? 0 : lapN(), spa: save.home || {}, pet: save.pet ? { id: save.pet, lv: petLv(save.pet) } : null, train: friend ? 0 : Home.cars(save.home), mon: friend || !save.runs ? null : house(1).mon }); if (friend) { co.m = C.mate(G, friend); if (!friend.bot) { G.sight = G.folk = G.bigs = null; G.king = ''; } } soonPlace(G.place, false, G.dirt, G);
+  demo = false; daily = !!rule; const hard = rule || friend || D ? 0 : hardNow; hardNow = 0; G = C.create(D ? { duel: 1, place: D.place, seed: D.seed, vw: W / S, vh: H / S, hero: save.hero } : { place: friend && !friend.bot ? 0 : dawn, /* two friends begin in the same place */ vw: W / S, vh: H / S, first: !save.runs, lesson: !save.tips.ring, easy: hard ? 0 : !save.runs ? 1 : save.last < 60 ? 1.4 : save.last < 120 ? .6 : 0, seed: Q.has('seed') ? +Q.get('seed') : undefined, hero: save.hero, star: save.star[save.hero] || 1, up: save.up, rule, hard, rel: wornNow(), re: save.re.lv, life: save.re.n, mem: save.mem, tree: save.tree, kings: C.BIGS.filter((_, i) => save.town[i]), towns: friend && !friend.bot ? [] : save.town, lap: rule || friend || hard ? 0 : lapN(), spa: save.home || {}, pet: save.pet ? { id: save.pet, lv: petLv(save.pet) } : null, train: friend ? 0 : Home.cars(save.home), mon: friend || rule || hard || !save.runs ? null : house(1).mon }); if (friend) { co.m = C.mate(G, friend); if (!friend.bot) { G.sight = G.folk = G.bigs = null; G.king = ''; } } soonPlace(G.place, false, G.dirt, G);
   clearView(); flush();
 } 
 function bitAdd(k, x, y, o) { if (bits.length > 90) bits.splice(0, 15); bits.push(Object.assign({ k, x, y, vx: 0, vy: 0, t: 0, life: .5, s: 10, g: 0, rot: 0, vr: 0 }, o)); }
@@ -4042,7 +4042,7 @@ window.__home = home; window.__g = () => G; window.__pick = pickCard;
 
 };
 </script>
-<script>window.__ids={"reward": "", "rest": ""};window.__ver="194b4e8130";</script>
-<script type="module" src="platform.js?v=194b4e8130"></script>
+<script>window.__ids={"reward": "", "rest": ""};window.__ver="e2ce882111";</script>
+<script type="module" src="platform.js?v=e2ce882111"></script>
 </body>
 </html>

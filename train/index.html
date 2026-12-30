@@ -2325,7 +2325,7 @@ R.view = function (E) {
   const yardView = () => { const z = Math.max(B.zmin, .82); return [200, P.sign[1] + (B.vh * cam.z / z - Math.min(300, B.h * .4) / (B.kb * z)) / 2, z]; };
   /* the part of the painted land that we look at.  On a very wide screen the wood goes on at both sides, as in a mirror */
   function blit(w, hh) {
-    const s = B.kb * BD, m = B.k * B.d; q.imageSmoothingQuality = 'medium'; q.drawImage(bg, (B.l - B.px) * s, B.top * s, B.vw * s, B.vh * s, 0, 0, w, hh);
+    const s = B.kb * BD, m = B.k * B.d; q.imageSmoothingQuality = 'low'; q.drawImage(bg, (B.l - B.px) * s, B.top * s, B.vw * s, B.vh * s, 0, 0, w, hh);
     for (const side of [-1, 1]) { const edge = side < 0 ? B.px : B.px + B.pw; for (let i = 0, a = edge; side < 0 ? a > B.l : a < B.l + B.vw; i++, a += side * 150) { const x = ((side < 0 ? a - 150 : a) - B.l) * m; q.save(); q.translate(x + 75 * m, 0); if (i % 2 === 0) q.scale(-1, 1); q.drawImage(bg, ((side < 0 ? B.px : B.px + B.pw - 150) - B.px) * s, B.top * s, 150 * s, B.vh * s, -75 * m - .5, 0, 150 * m + 1, hh); q.restore(); } }
   }
   /* the eye moves: to a place we were sent to, on by itself after a swipe, or along with a thing that is held at the edge */
@@ -4042,7 +4042,7 @@ window.__home = home; window.__g = () => G; window.__pick = pickCard;
 
 };
 </script>
-<script>window.__ids={"reward": "", "rest": ""};window.__ver="89fb20b9ae";</script>
-<script type="module" src="platform.js?v=89fb20b9ae"></script>
+<script>window.__ids={"reward": "", "rest": ""};window.__ver="194b4e8130";</script>
+<script type="module" src="platform.js?v=194b4e8130"></script>
 </body>
 </html>
